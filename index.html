@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>TIME TRAVEL SYSTEM</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+body{
+margin:0;
+height:100vh;
+background:
+radial-gradient(circle,#312e81,#020617 70%);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+
+/* 별 효과 */
+
+body:before{
+content:"";
+position:absolute;
+inset:0;
+background-image:
+radial-gradient(#fff 1px,transparent 1px);
+background-size:60px 60px;
+opacity:.15;
+}
+
+
+
+
+.system{
+
+width:1000px;
+height:650px;
+position:relative;
+
+}
+
+
+
+
+.title{
+
+text-align:center;
+
+}
+
+
+.title h1{
+
+font-size:40px;
+
+letter-spacing:6px;
+
+color:#a5f3fc;
+
+}
+
+
+
+.title p{
+
+opacity:.7;
+
+}
+
+
+
+
+.card{
+
+position:absolute;
+
+background:
+rgba(15,23,42,.65);
+
+backdrop-filter:blur(20px);
+
+border:1px solid #67e8f9;
+
+border-radius:25px;
+
+padding:25px;
+
+box-shadow:
+0 0 30px rgba(103,232,249,.3);
+
+}
+
+
+
+.control{
+
+left:0;
+top:130px;
+width:280px;
+
+}
+
+
+
+.engine{
+
+right:0;
+top:130px;
+width:280px;
+
+}
+
+
+
+.center{
+
+left:50%;
+top:50%;
+
+transform:
+translate(-50%,-35%);
+
+text-align:center;
+
+}
+
+
+
+.circle{
+
+width:260px;
+height:260px;
+
+border-radius:50%;
+
+border:3px solid #67e8f9;
+
+box-shadow:
+0 0 40px #67e8f9,
+inset 0 0 40px #67e8f9;
+
+animation:spin 8s linear infinite;
+
+}
+
+
+
+@keyframes spin{
+
+100%{
+transform:rotate(360deg);
+}
+
+}
+
+
+
+
+input{
+
+width:100%;
+
+padding:10px;
+
+background:#020617;
+
+border:1px solid #67e8f9;
+
+color:white;
+
+margin:5px 0;
+
+}
+
+
+
+button{
+
+width:100%;
+
+padding:14px;
+
+border-radius:30px;
+
+border:1px solid #67e8f9;
+
+background:transparent;
+
+color:white;
+
+cursor:pointer;
+
+margin-top:15px;
+
+}
+
+
+
+button:hover{
+
+background:#67e8f9;
+
+color:#020617;
+
+}
+
+
+
+
+.progress{
+
+height:10px;
+
+background:#1e293b;
+
+margin-top:20px;
+
+}
+
+
+
+.bar{
+
+height:100%;
+
+width:0%;
+
+background:#67e8f9;
+
+}
+
+
+
+
+#result{
+
+display:none;
+
+position:fixed;
+
+inset:0;
+
+background:rgba(2,6,23,.9);
+
+align-items:center;
+
+justify-content:center;
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+
+
+#result h1{
+
+font-size:45px;
+
+color:#67e8f9;
+
+}
+
+
+
+
+.warning{
+
+color:#fb7185;
+
+animation:blink .5s infinite;
+
+}
+
+
+
+@keyframes blink{
+
+50%{
+opacity:0;
+}
+
+}
+
+
+.history{
+
+margin-top:15px;
+
+font-size:13px;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="system">
+
+
+<div class="title">
+
+<h1>
+TIME TRAVEL SYSTEM
+</h1>
+
+<p>
+시간 이동 연구소 / TEMPORAL ENGINE 2026
+</p>
+
+</div>
+
+
+
+
+<div class="card control">
+
+
+<h2>
+⏳ 시간 좌표 설정
+</h2>
+
+
+<p>목표 연도</p>
+
+<input id="year" value="2030">
+
+
+<p>목표 월</p>
+
+<input id="month" value="04">
+
+
+<p>목표 일</p>
+
+<input id="day" value="17">
+
+
+<button onclick="startTravel()">
+
+시간 이동 시작
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="center">
+
+<div class="circle"></div>
+
+<h2>
+TEMPORAL ENGINE
+</h2>
+
+<p id="status">
+대기 중...
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="card engine">
+
+
+<h2>
+🚀 엔진 상태
+</h2>
+
+
+<p>
+중력 왜곡
+</p>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+
+<p class="history">
+이동 기록
+</p>
+
+
+<div id="history">
+
+없음
+
+</div>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+<div id="result">
+
+<h1>
+TIME TRAVEL COMPLETE
+</h1>
+
+
+<h2 id="date"></h2>
+
+
+<p>
+새로운 시간 데이터가 발견되었습니다.
+</p>
+
+
+<br>
+
+
+<p>
+"우리는 당신이 올 것을 알고 있었습니다."
+</p>
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+let historyData=
+JSON.parse(localStorage.getItem("travel"))||[];
+
+
+
+function updateHistory(){
+
+document.getElementById("history").innerHTML=
+historyData.join("<br>");
+
+}
+
+
+
+updateHistory();
+
+
+
+
+function startTravel(){
+
+
+let year=
+document.getElementById("year").value;
+
+
+let status=
+document.getElementById("status");
+
+
+let bar=
+document.getElementById("bar");
+
+
+let value=0;
+
+
+
+status.innerHTML=
+"시간 좌표 분석 중...";
+
+
+
+let timer=setInterval(()=>{
+
+
+value+=2;
+
+
+bar.style.width=value+"%";
+
+
+
+if(value<30)
+status.innerHTML=
+"공간 좌표 계산 중...";
+
+else if(value<70)
+status.innerHTML=
+"시간축 연결 중...";
+
+else
+status.innerHTML=
+"미래 데이터 접근 중...";
+
+
+
+
+if(value>=100){
+
+
+clearInterval(timer);
+
+
+
+let date=
+year+"."
++
+document.getElementById("month").value
++"."
++
+document.getElementById("day").value;
+
+
+
+historyData.push(
+"✓ "+date+" 이동 성공"
+);
+
+
+
+localStorage.setItem(
+"travel",
+JSON.stringify(historyData)
+);
+
+
+
+updateHistory();
+
+
+
+setTimeout(()=>{
+
+
+document.getElementById("result")
+.style.display="flex";
+
+
+document.getElementById("date")
+.innerHTML=date;
+
+
+
+},1000);
+
+
+
+}
+
+
+
+},80);
+
+
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
