@@ -14,7 +14,6 @@ font-family:"Segoe UI",sans-serif;
 
 
 body{
-
 margin:0;
 height:100vh;
 
@@ -28,12 +27,9 @@ justify-content:center;
 align-items:center;
 
 overflow:hidden;
-
 }
 
 
-
-/* 별 배경 */
 
 body:before{
 
@@ -54,8 +50,6 @@ opacity:.15;
 
 
 
-
-
 .system{
 
 width:1100px;
@@ -64,8 +58,6 @@ height:700px;
 position:relative;
 
 }
-
-
 
 
 
@@ -98,12 +90,12 @@ margin:0;
 }
 
 
+
 .title p{
 
 opacity:.7;
 
 }
-
 
 
 
@@ -124,7 +116,6 @@ border-radius:25px;
 padding:25px;
 
 box-shadow:
-
 0 0 30px rgba(103,232,249,.25);
 
 z-index:5;
@@ -161,7 +152,6 @@ width:280px;
 
 
 
-
 .card h2{
 
 color:#a5f3fc;
@@ -186,9 +176,7 @@ margin:7px 0 15px;
 
 background:#020617;
 
-border:
-
-1px solid #67e8f9;
+border:1px solid #67e8f9;
 
 color:white;
 
@@ -209,9 +197,7 @@ border-radius:30px;
 
 background:transparent;
 
-border:
-
-1px solid #67e8f9;
+border:1px solid #67e8f9;
 
 color:white;
 
@@ -232,8 +218,6 @@ color:#020617;
 
 
 
-
-/* 중앙 엔진 */
 
 .center{
 
@@ -267,11 +251,7 @@ margin:auto;
 
 border-radius:50%;
 
-
-border:
-
-3px solid #67e8f9;
-
+border:3px solid #67e8f9;
 
 box-shadow:
 
@@ -280,37 +260,9 @@ box-shadow:
 inset 0 0 50px #67e8f9;
 
 
-animation:
-
-spin 8s linear infinite;
+animation:spin 8s linear infinite;
 
 }
-
-
-
-
-.circle:after{
-
-content:"";
-
-position:absolute;
-
-width:170px;
-
-height:170px;
-
-left:75px;
-
-top:45px;
-
-border-radius:50%;
-
-border:
-
-1px solid #a5f3fc;
-
-}
-
 
 
 
@@ -340,7 +292,6 @@ color:#a5f3fc;
 
 
 
-
 #status{
 
 opacity:.8;
@@ -364,6 +315,8 @@ margin-top:20px;
 overflow:hidden;
 
 }
+
+
 
 
 
@@ -423,8 +376,6 @@ text-align:center;
 
 
 
-
-
 #result h1{
 
 font-size:50px;
@@ -436,6 +387,46 @@ animation:pulse 1s infinite;
 }
 
 
+
+
+#date{
+
+margin-top:20px;
+
+letter-spacing:3px;
+
+}
+
+
+
+
+#systemMessage{
+
+margin-top:40px;
+
+font-size:22px;
+
+color:#a5f3fc;
+
+max-width:700px;
+
+line-height:1.8;
+
+}
+
+
+
+#typing{
+
+margin-top:20px;
+
+font-size:18px;
+
+color:white;
+
+min-height:30px;
+
+}
 
 
 
@@ -450,14 +441,9 @@ opacity:.4;
 }
 
 
-
-
-
 </style>
 
 </head>
-
-
 <body>
 
 
@@ -475,8 +461,6 @@ TIME TRAVEL SYSTEM
 </p>
 
 </div>
-
-
 
 
 
@@ -524,9 +508,6 @@ TIME TRAVEL SYSTEM
 
 
 
-
-
-
 <div class="center">
 
 
@@ -549,8 +530,6 @@ TEMPORAL ENGINE
 
 
 
-
-
 <div class="card engine">
 
 
@@ -562,6 +541,7 @@ TEMPORAL ENGINE
 <p>
 중력 왜곡
 </p>
+
 
 
 <div class="progress">
@@ -598,7 +578,6 @@ TEMPORAL ENGINE
 
 
 
-
 <div id="result">
 
 
@@ -612,17 +591,16 @@ TIME TRAVEL COMPLETE
 </h2>
 
 
-<p>
-새로운 시간 데이터가 발견되었습니다.
+
+<p id="systemMessage">
+
 </p>
 
 
-<br>
+<p id="typing">
 
-
-<p>
-"우리는 당신이 올 것을 알고 있었습니다."
 </p>
+
 
 
 </div>
@@ -637,12 +615,87 @@ TIME TRAVEL COMPLETE
 
 
 let historyData =
-JSON.parse(localStorage.getItem("travelHistory"))
+
+JSON.parse(
+localStorage.getItem("travelHistory")
+)
 || [];
 
 
 
+
+
+const messages = [
+
+"우리는 당신이 올 것을 알고 있었습니다.",
+
+"기다리고 있었습니다. 당신이 마지막으로 접속할 순간을.",
+
+"예상하지 못한 방문자였지만, 기록에는 이미 존재했습니다.",
+
+"환영합니다. 당신은 처음이지만, 우리는 처음이 아닙니다.",
+
+"시간은 당신보다 먼저 당신을 기억했습니다.",
+
+"도착 완료. 당신의 방문 기록이 방금 생성되었습니다.",
+
+"이 미래는 당신이 오기 전부터 당신을 알고 있었습니다.",
+
+"당신의 이름은 오래전부터 이곳에 저장되어 있었습니다.",
+
+"미래 데이터 확인 완료. 방문자는 예상된 존재입니다.",
+
+"우리는 당신을 기다리는 방법까지 기억하고 있습니다.",
+
+"시간 이동 성공. 하지만 당신의 기록은 이미 존재합니다.",
+
+"경고: 이 시간선에는 당신이 도착한 기록이 있습니다.",
+
+"처음 방문한 장소입니다. 그러나 낯설지 않을 것입니다.",
+
+"당신은 미래에 도착한 것이 아닙니다. 미래가 당신에게 도착했습니다.",
+
+"삭제된 시간 데이터를 복구했습니다. 그 안에는 당신이 있었습니다.",
+
+"환영합니다. 이곳에서는 당신이 과거입니다.",
+
+"현재 기준: 미확인. 미래 기준: 이미 알고 있음.",
+
+"시간의 틈이 열렸습니다. 누군가 당신을 위해 남겨두었습니다.",
+
+"접속자 확인 완료. 예상 도착 시간보다 늦었습니다.",
+
+"당신이 올 날짜는 이미 지나간 기록입니다.",
+
+"미래 서버 연결 완료. 마지막 접속자는 당신입니다.",
+
+"이 메시지는 당신이 도착하기 전에 작성되었습니다.",
+
+"당신을 찾고 있었습니다. 정확히 이 순간까지.",
+
+"존재하지 않는 미래에 존재하는 방문자를 발견했습니다.",
+
+"시간 여행자가 아닙니다. 원래 이곳의 일부였습니다.",
+
+"미래 기록 복원 완료. 당신의 선택까지 저장되어 있습니다.",
+
+"오류: 당신이 오지 않는 미래는 발견되지 않았습니다.",
+
+"우리는 당신을 만나기 위해 미래를 보존했습니다.",
+
+"시간은 변했지만, 당신의 도착만큼은 변하지 않았습니다.",
+
+"WELCOME BACK. 당신은 이곳에 처음 온 것이 아닙니다."
+
+];
+
+
+
+
+
+
 function updateHistory(){
+
 
 if(historyData.length===0){
 
@@ -655,13 +708,59 @@ return;
 
 
 document.getElementById("history")
-.innerHTML=
+.innerHTML =
+
 historyData.join("<br>");
 
 }
 
 
+
 updateHistory();
+
+
+
+
+
+
+
+function typingEffect(text){
+
+
+let target =
+
+document.getElementById("typing");
+
+
+target.innerHTML="";
+
+
+let i=0;
+
+
+let timer=setInterval(()=>{
+
+
+target.innerHTML += text[i];
+
+
+i++;
+
+
+if(i>=text.length){
+
+clearInterval(timer);
+
+}
+
+
+},60);
+
+
+
+}
+
+
 
 
 
@@ -670,53 +769,84 @@ updateHistory();
 function startTravel(){
 
 
-let bar=
+
+let bar =
+
 document.getElementById("bar");
 
 
-let status=
+
+let status =
+
 document.getElementById("status");
+
 
 
 let value=0;
 
 
 
+
 status.innerHTML=
+
 "시간 좌표 분석 중...";
+
+
+
+
+bar.style.width="0%";
+
 
 
 
 let timer=setInterval(()=>{
 
 
+
 value+=2;
 
 
-bar.style.width=value+"%";
+
+bar.style.width=
+
+value+"%";
+
 
 
 
 if(value<30){
 
+
 status.innerHTML=
+
 "공간 좌표 계산 중...";
 
+
 }
+
 
 else if(value<70){
 
+
 status.innerHTML=
+
 "시간축 연결 중...";
 
+
 }
+
 
 else{
 
+
 status.innerHTML=
+
 "미래 데이터 접근 중...";
 
+
 }
+
+
 
 
 
@@ -724,32 +854,52 @@ status.innerHTML=
 if(value>=100){
 
 
+
 clearInterval(timer);
 
 
 
-let date=
+
+let date =
+
 
 document.getElementById("year").value
+
 +"."
+
 +
+
 document.getElementById("month").value
+
 +"."
+
 +
+
 document.getElementById("day").value;
 
 
 
+
+
 historyData.push(
-"✓ "+date+" 이동 성공"
+
+"✓ "+date+" FUTURE ACCESS COMPLETE"
+
 );
+
+
 
 
 
 localStorage.setItem(
+
 "travelHistory",
+
 JSON.stringify(historyData)
+
 );
+
+
 
 
 
@@ -757,15 +907,48 @@ updateHistory();
 
 
 
+
+
+
 setTimeout(()=>{
+
 
 
 document.getElementById("result")
 .style.display="flex";
 
 
+
+
+
 document.getElementById("date")
-.innerHTML=date;
+.innerHTML=
+
+"TARGET DATE : "+date;
+
+
+
+
+
+let randomMessage =
+
+
+messages[
+
+Math.floor(
+
+Math.random()*messages.length
+
+)
+
+];
+
+
+
+
+typingEffect(randomMessage);
+
+
 
 
 
@@ -773,7 +956,9 @@ document.getElementById("date")
 
 
 
+
 }
+
 
 
 },80);
@@ -788,4 +973,5 @@ document.getElementById("date")
 
 
 </body>
+
 </html>
