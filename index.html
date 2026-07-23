@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+
 <meta charset="UTF-8">
 <title>TIME TRAVEL SYSTEM</title>
 
@@ -11,38 +12,55 @@ box-sizing:border-box;
 font-family:"Segoe UI",sans-serif;
 }
 
+
 body{
+
 margin:0;
 height:100vh;
+
 background:
 radial-gradient(circle,#312e81,#020617 70%);
+
 color:white;
+
 display:flex;
 justify-content:center;
 align-items:center;
+
 overflow:hidden;
+
 }
 
 
-/* 별 효과 */
+
+/* 별 배경 */
 
 body:before{
+
 content:"";
+
 position:absolute;
+
 inset:0;
+
 background-image:
-radial-gradient(#fff 1px,transparent 1px);
+radial-gradient(#ffffff 1px,transparent 1px);
+
 background-size:60px 60px;
+
 opacity:.15;
+
 }
+
 
 
 
 
 .system{
 
-width:1000px;
-height:650px;
+width:1100px;
+height:700px;
+
 position:relative;
 
 }
@@ -50,23 +68,34 @@ position:relative;
 
 
 
+
 .title{
+
+position:absolute;
+
+top:20px;
+
+width:100%;
 
 text-align:center;
 
+z-index:10;
+
 }
+
 
 
 .title h1{
 
-font-size:40px;
+font-size:42px;
 
-letter-spacing:6px;
+letter-spacing:7px;
 
 color:#a5f3fc;
 
-}
+margin:0;
 
+}
 
 
 .title p{
@@ -78,88 +107,71 @@ opacity:.7;
 
 
 
+
 .card{
 
 position:absolute;
 
 background:
-rgba(15,23,42,.65);
+rgba(15,23,42,.7);
 
 backdrop-filter:blur(20px);
 
-border:1px solid #67e8f9;
+border:1px solid rgba(103,232,249,.7);
 
 border-radius:25px;
 
 padding:25px;
 
 box-shadow:
-0 0 30px rgba(103,232,249,.3);
+
+0 0 30px rgba(103,232,249,.25);
+
+z-index:5;
 
 }
+
 
 
 
 .control{
 
-left:0;
-top:130px;
+left:20px;
+
+top:160px;
+
 width:280px;
 
 }
+
+
 
 
 
 .engine{
 
-right:0;
-top:130px;
+right:20px;
+
+top:160px;
+
 width:280px;
 
 }
 
 
 
-.center{
-
-left:50%;
-top:50%;
-
-transform:
-translate(-50%,-35%);
-
-text-align:center;
-
-}
 
 
+.card h2{
 
-.circle{
+color:#a5f3fc;
 
-width:260px;
-height:260px;
+font-size:20px;
 
-border-radius:50%;
-
-border:3px solid #67e8f9;
-
-box-shadow:
-0 0 40px #67e8f9,
-inset 0 0 40px #67e8f9;
-
-animation:spin 8s linear infinite;
+margin-top:0;
 
 }
 
-
-
-@keyframes spin{
-
-100%{
-transform:rotate(360deg);
-}
-
-}
 
 
 
@@ -168,17 +180,22 @@ input{
 
 width:100%;
 
-padding:10px;
+padding:12px;
+
+margin:7px 0 15px;
 
 background:#020617;
 
-border:1px solid #67e8f9;
+border:
+
+1px solid #67e8f9;
 
 color:white;
 
-margin:5px 0;
+border-radius:8px;
 
 }
+
 
 
 
@@ -190,15 +207,15 @@ padding:14px;
 
 border-radius:30px;
 
-border:1px solid #67e8f9;
-
 background:transparent;
+
+border:
+
+1px solid #67e8f9;
 
 color:white;
 
 cursor:pointer;
-
-margin-top:15px;
 
 }
 
@@ -215,13 +232,136 @@ color:#020617;
 
 
 
+
+/* 중앙 엔진 */
+
+.center{
+
+position:absolute;
+
+left:50%;
+
+top:55%;
+
+transform:translate(-50%,-50%);
+
+text-align:center;
+
+width:320px;
+
+z-index:2;
+
+}
+
+
+
+
+
+.circle{
+
+width:260px;
+
+height:260px;
+
+margin:auto;
+
+border-radius:50%;
+
+
+border:
+
+3px solid #67e8f9;
+
+
+box-shadow:
+
+0 0 40px #67e8f9,
+
+inset 0 0 50px #67e8f9;
+
+
+animation:
+
+spin 8s linear infinite;
+
+}
+
+
+
+
+.circle:after{
+
+content:"";
+
+position:absolute;
+
+width:170px;
+
+height:170px;
+
+left:75px;
+
+top:45px;
+
+border-radius:50%;
+
+border:
+
+1px solid #a5f3fc;
+
+}
+
+
+
+
+
+@keyframes spin{
+
+100%{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+
+
+
+
+.center h2{
+
+margin-top:25px;
+
+color:#a5f3fc;
+
+}
+
+
+
+
+
+#status{
+
+opacity:.8;
+
+}
+
+
+
+
+
 .progress{
 
 height:10px;
 
 background:#1e293b;
 
+border-radius:20px;
+
 margin-top:20px;
+
+overflow:hidden;
 
 }
 
@@ -240,6 +380,21 @@ background:#67e8f9;
 
 
 
+
+.history{
+
+font-size:13px;
+
+line-height:1.8;
+
+color:#cbd5e1;
+
+}
+
+
+
+
+
 #result{
 
 display:none;
@@ -248,7 +403,13 @@ position:fixed;
 
 inset:0;
 
-background:rgba(2,6,23,.9);
+background:
+
+rgba(2,6,23,.92);
+
+backdrop-filter:blur(15px);
+
+z-index:20;
 
 align-items:center;
 
@@ -262,43 +423,35 @@ text-align:center;
 
 
 
+
+
 #result h1{
 
-font-size:45px;
+font-size:50px;
 
 color:#67e8f9;
 
-}
-
-
-
-
-.warning{
-
-color:#fb7185;
-
-animation:blink .5s infinite;
+animation:pulse 1s infinite;
 
 }
 
 
 
-@keyframes blink{
+
+
+@keyframes pulse{
 
 50%{
-opacity:0;
-}
+
+opacity:.4;
 
 }
 
-
-.history{
-
-margin-top:15px;
-
-font-size:13px;
-
 }
+
+
+
+
 
 </style>
 
@@ -326,6 +479,7 @@ TIME TRAVEL SYSTEM
 
 
 
+
 <div class="card control">
 
 
@@ -334,19 +488,28 @@ TIME TRAVEL SYSTEM
 </h2>
 
 
-<p>목표 연도</p>
+<label>
+목표 연도
+</label>
 
 <input id="year" value="2030">
 
 
-<p>목표 월</p>
+
+<label>
+목표 월
+</label>
 
 <input id="month" value="04">
 
 
-<p>목표 일</p>
+
+<label>
+목표 일
+</label>
 
 <input id="day" value="17">
+
 
 
 <button onclick="startTravel()">
@@ -362,13 +525,18 @@ TIME TRAVEL SYSTEM
 
 
 
+
+
 <div class="center">
 
+
 <div class="circle"></div>
+
 
 <h2>
 TEMPORAL ENGINE
 </h2>
+
 
 <p id="status">
 대기 중...
@@ -376,6 +544,8 @@ TEMPORAL ENGINE
 
 
 </div>
+
+
 
 
 
@@ -393,14 +563,21 @@ TEMPORAL ENGINE
 중력 왜곡
 </p>
 
+
 <div class="progress">
+
 <div class="bar" id="bar"></div>
+
 </div>
 
 
+
 <p class="history">
+
 이동 기록
+
 </p>
+
 
 
 <div id="history">
@@ -414,9 +591,8 @@ TEMPORAL ENGINE
 
 
 
-
-
 </div>
+
 
 
 
@@ -425,12 +601,15 @@ TEMPORAL ENGINE
 
 <div id="result">
 
+
 <h1>
 TIME TRAVEL COMPLETE
 </h1>
 
 
-<h2 id="date"></h2>
+<h2 id="date">
+
+</h2>
 
 
 <p>
@@ -452,21 +631,34 @@ TIME TRAVEL COMPLETE
 
 
 
+
+
 <script>
 
 
-let historyData=
-JSON.parse(localStorage.getItem("travel"))||[];
+let historyData =
+JSON.parse(localStorage.getItem("travelHistory"))
+|| [];
 
 
 
 function updateHistory(){
 
-document.getElementById("history").innerHTML=
-historyData.join("<br>");
+if(historyData.length===0){
+
+document.getElementById("history")
+.innerHTML="없음";
+
+return;
 
 }
 
+
+document.getElementById("history")
+.innerHTML=
+historyData.join("<br>");
+
+}
 
 
 updateHistory();
@@ -474,19 +666,16 @@ updateHistory();
 
 
 
+
 function startTravel(){
-
-
-let year=
-document.getElementById("year").value;
-
-
-let status=
-document.getElementById("status");
 
 
 let bar=
 document.getElementById("bar");
+
+
+let status=
+document.getElementById("status");
 
 
 let value=0;
@@ -508,17 +697,26 @@ bar.style.width=value+"%";
 
 
 
-if(value<30)
+if(value<30){
+
 status.innerHTML=
 "공간 좌표 계산 중...";
 
-else if(value<70)
+}
+
+else if(value<70){
+
 status.innerHTML=
 "시간축 연결 중...";
 
-else
+}
+
+else{
+
 status.innerHTML=
 "미래 데이터 접근 중...";
+
+}
 
 
 
@@ -531,7 +729,9 @@ clearInterval(timer);
 
 
 let date=
-year+"."
+
+document.getElementById("year").value
++"."
 +
 document.getElementById("month").value
 +"."
@@ -547,7 +747,7 @@ historyData.push(
 
 
 localStorage.setItem(
-"travel",
+"travelHistory",
 JSON.stringify(historyData)
 );
 
@@ -574,7 +774,6 @@ document.getElementById("date")
 
 
 }
-
 
 
 },80);
